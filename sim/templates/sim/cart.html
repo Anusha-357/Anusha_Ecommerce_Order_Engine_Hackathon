@@ -1,0 +1,43 @@
+{% extends 'sim/base.html' %}
+
+{% block content %}
+<h1>Your Cart</h1>
+
+<div class="card" style="margin-top: 2rem;">
+    {% if items %}
+        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <th style="padding: 10px;">Product</th>
+                    <th style="padding: 10px;">Quantity</th>
+                    <th style="padding: 10px;">Price</th>
+                    <th style="padding: 10px;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr style="border-bottom: 1px solid rgba(240, 246, 252, 0.05);">
+                    <td style="padding: 15px 10px;">{{ item.product.name }}</td>
+                    <td style="padding: 15px 10px;">{{ item.quantity }}</td>
+                    <td style="padding: 15px 10px;">${{ item.product.price }}</td>
+                    <td style="padding: 15px 10px;">${% widthratio item.product.price 1 item.quantity %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2>Subtotal: <span style="color: var(--primary-accent);">${{ total }}</span></h2>
+                <p style="font-size: 0.9rem; opacity: 0.7;">10% discount applies over $1000. 5% extra discount for qty > 3.</p>
+            </div>
+            <a href="{% url 'checkout' %}" class="btn btn-success" style="padding: 15px 30px; font-size: 1.1rem;">Checkout via Transaction</a>
+        </div>
+    {% else %}
+        <p style="text-align: center; font-size: 1.2rem; padding: 2rem;">Your cart is empty.</p>
+        <div style="text-align: center;">
+            <a href="{% url 'index' %}" class="btn">Browse Products</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

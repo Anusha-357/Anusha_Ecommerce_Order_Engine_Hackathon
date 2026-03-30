@@ -1,0 +1,29 @@
+{% extends 'sim/base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Available Products</h1>
+    
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'toggle_failure' %}" class="btn {% if failure_enabled %}btn-success{% else %}btn-danger{% endif %}">
+            Payment Failure: {% if failure_enabled %}ON{% else %}OFF{% endif %}
+        </a>
+        <a href="{% url 'simulate_concurrency' %}" class="btn">Simulate 5 Concurrent Buyers</a>
+    </div>
+</div>
+
+<div class="grid">
+    {% for product in products %}
+    <div class="card">
+        <h3>{{ product.name }}</h3>
+        <p style="font-size: 1.5rem; color: var(--primary-accent); font-weight: 800; margin: 10px 0;">${{ product.price }}</p>
+        <p style="color: {% if product.stock < 5 %}var(--danger-accent){% else %}var(--text-color){% endif %};">
+            Stock Available: {{ product.stock }}
+        </p>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn" style="margin-top: 15px; display: block; text-align: center;">Add to Cart</a>
+    </div>
+    {% empty %}
+    <p>No products seeded.</p>
+    {% endfor %}
+</div>
+{% endblock %}

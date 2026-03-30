@@ -1,0 +1,30 @@
+{% extends 'sim/base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>System Event Logs</h1>
+    <a href="{% url 'logs' %}" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Refresh</a>
+</div>
+
+<div class="card">
+    {% if logs %}
+        <ul style="list-style-type: none; padding: 0; margin: 0;">
+            {% for log in logs %}
+            <li style="padding: 15px; border-bottom: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 5px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-weight: 800; color: {% if 'FAIL' in log.event_type or 'ERROR' in log.event_type or 'OUT' in log.event_type %}var(--danger-accent){% elif 'SUCCESS' in log.event_type %}var(--secondary-accent){% else %}var(--primary-accent){% endif %};">
+                        {{ log.event_type }}
+                    </span>
+                    <span style="font-size: 0.85rem; opacity: 0.6;">{{ log.timestamp|date:"M d, Y H:i:s" }}</span>
+                </div>
+                <div style="font-family: monospace; font-size: 0.95rem; opacity: 0.9;">
+                    {{ log.message }}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="text-align: center; font-size: 1.2rem; padding: 2rem;">No logs recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
